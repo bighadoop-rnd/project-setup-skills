@@ -11,7 +11,7 @@ This repository contains marketplace plugins and skills for project setup workfl
 
 ## Repository
 
-- Source code: [thinktalentservice-ai/project-setup-skills](https://github.com/thinktalentservice-ai/project-setup-skills)
+- Source code: [bighadoop-rnd/project-setup-skills](https://github.com/bighadoop-rnd/project-setup-skills)
 
 ## Documentation
 
