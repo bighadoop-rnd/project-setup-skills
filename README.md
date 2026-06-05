@@ -34,7 +34,7 @@ Invoke `/claude-md-setup` or use a natural trigger phrase in any session.
 ### 1. Add marketplace + install plugins
 
 ```bash
-claude plugin marketplace add thinktalentservice-ai/project-setup-skills
+claude plugin marketplace add bighadoop-rnd/project-setup-skills
 claude plugin install caveman-ultra-setup@project-setup-skills
 claude plugin install claude-md-setup@project-setup-skills
 ```

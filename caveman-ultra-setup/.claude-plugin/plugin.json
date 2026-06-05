@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Installs a global SessionStart hook that activates caveman ultra mode in every Claude Code session",
   "author": {
-    "name": "ThinkTalent Service AI"
+    "name": "bighadoop-rnd"
   },
   "keywords": ["caveman", "session", "hook", "setup"]
 }
