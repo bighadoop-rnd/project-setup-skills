@@ -140,10 +140,10 @@
             <div class="max-w-5xl mx-auto px-6">
 
                 <p class="text-xs font-bold text-green-400 uppercase tracking-widest mb-3">Plugins</p>
-                <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-slate-100">Two skills. Both permanent.</h2>
-                <p class="text-slate-400 mb-12 max-w-md">Install once. Caveman Ultra activates globally every session. Project config writes to all three AI agent instruction files automatically.</p>
+                <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-slate-100">Three skills. All permanent.</h2>
+                <p class="text-slate-400 mb-12 max-w-md">Install once. Caveman Ultra activates globally every session. Project config writes to all three AI agent instruction files automatically. Session defaults set the advisor and autocompact.</p>
 
-                <div class="grid md:grid-cols-2 gap-5 stagger">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 stagger">
 
                     <!-- caveman-ultra-setup -->
                     <div
@@ -202,6 +202,31 @@
                         </div>
                     </div>
 
+                    <!-- session-defaults-setup -->
+                    <div
+                        class="reveal bg-card border border-border rounded-xl p-7 relative overflow-hidden hover-lift card-accent-green">
+                        <div class="w-11 h-11 rounded-xl bg-green-400/10 flex items-center justify-center text-xl mb-5">
+                            ⚙️</div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <h3 class="font-bold text-base">session-defaults-setup</h3>
+                            <span class="text-xs bg-white/5 px-2 py-0.5 rounded-full text-slate-500">v0.1</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-5 leading-relaxed">
+                            Sets the <strong class="text-slate-300">fable advisor</strong> and
+                            <strong class="text-slate-300">autocompact auto</strong> in
+                            <code class="mono text-green-300 text-xs">~/.claude/settings.json</code>,
+                            so every session starts with them. Settings only, no hook.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="text-xs px-2.5 py-1 rounded-full font-semibold bg-green-400/10 text-green-400 border border-green-400/20">Global
+                                settings</span>
+                            <span
+                                class="text-xs px-2.5 py-1 rounded-full font-semibold bg-green-400/10 text-green-400 border border-green-400/20">Python
+                                script</span>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -225,7 +250,7 @@
                         <div>
                             <h3 class="font-semibold mb-1.5 mt-1.5 text-slate-100">Add marketplace and install plugins
                             </h3>
-                            <p class="text-slate-400 text-sm mb-4">Register the source, then install both plugins. Each
+                            <p class="text-slate-400 text-sm mb-4">Register the source, then install the plugins. Each
                                 downloads and registers its skills on the next session start.</p>
                             <div data-code-wrap>
                                 <div class="bg-surface border border-border rounded-xl overflow-hidden">
@@ -240,7 +265,8 @@
                                     </div>
                                     <pre class="p-4 text-sm leading-7 m-0 overflow-x-auto font-mono"><span class="token-cmd">claude</span> plugin marketplace add bighadoop-rnd/project-setup-skills
 <span class="token-cmd">claude</span> plugin install caveman-ultra-setup@project-setup-skills
-<span class="token-cmd">claude</span> plugin install claude-md-setup@project-setup-skills</pre>
+<span class="token-cmd">claude</span> plugin install claude-md-setup@project-setup-skills
+<span class="token-cmd">claude</span> plugin install session-defaults-setup@project-setup-skills</pre>
                                 </div>
                             </div>
                         </div>
@@ -285,6 +311,11 @@
                                         data-tab="invoke" data-tab-target="claudemd">
                                         📋 CLAUDE.md
                                     </button>
+                                    <button type="button"
+                                        class="text-sm font-semibold pb-2.5 px-1 mr-3 border-b-2 transition-colors"
+                                        data-tab="invoke" data-tab-target="defaults">
+                                        ⚙️ Session defaults
+                                    </button>
                                 </div>
 
                                 <div data-tab-panel="invoke" data-tab-panel-id="caveman">
@@ -309,6 +340,30 @@
                                         Claude runs the install script, writes the <code
                                             class="mono text-green-300">SessionStart</code> hook, and caveman ultra is
                                         active in every future session.
+                                    </p>
+                                </div>
+
+                                <div data-tab-panel="invoke" data-tab-panel-id="defaults" class="hidden">
+                                    <p class="text-slate-400 text-sm mb-3">Say any of these in a Claude session:</p>
+                                    <div data-code-wrap>
+                                        <div class="bg-surface border border-border rounded-xl overflow-hidden">
+                                            <div
+                                                class="flex items-center justify-between px-4 py-2 border-b border-border bg-white/[0.02]">
+                                                <span
+                                                    class="text-xs text-slate-500 font-semibold uppercase tracking-wide font-mono">trigger
+                                                    phrases</span>
+                                                <button type="button" data-copy-block
+                                                    class="flex items-center gap-1.5 text-xs text-slate-500 hover:text-green-400 px-2 py-1 rounded transition-colors">
+                                                    <i class="bi bi-clipboard"></i> Copy
+                                                </button>
+                                            </div>
+                                            <pre class="p-4 text-sm leading-7 m-0 font-mono">set up session defaults
+/session-defaults-setup</pre>
+                                        </div>
+                                    </div>
+                                    <p class="text-slate-500 text-xs mt-3">
+                                        Claude runs the install script and writes the advisor and autocompact settings.
+                                        Start a new session to use them.
                                     </p>
                                 </div>
 
@@ -392,7 +447,7 @@ print('Hook installed:', found)
 
                 <p class="text-xs font-bold text-green-400 uppercase tracking-widest mb-3">How It Works</p>
                 <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-slate-100">Under the hood</h2>
-                <p class="text-slate-400 mb-12">Two separate flows — one per plugin.</p>
+                <p class="text-slate-400 mb-12">The caveman hook and the project config flows.</p>
 
                 <div class="grid md:grid-cols-2 gap-10">
 
@@ -507,6 +562,12 @@ print('Hook installed:', found)
                                     class="mono text-xs text-green-400 block whitespace-nowrap overflow-x-auto pb-0.5">claude plugin install claude-md-setup@project-setup-skills</code>
                                 <span class="text-xs text-slate-500 flex items-center gap-2 mt-1">Install CLAUDE.md plugin <span class="opacity-0 group-hover:opacity-100 transition-opacity text-green-400"><i class="bi bi-clipboard"></i> copy</span></span>
                             </div>
+                            <div class="bg-bg border border-border rounded-lg px-3 py-2.5 cursor-pointer hover:border-borderb transition-colors relative group overflow-hidden"
+                                data-copytext="claude plugin install session-defaults-setup@project-setup-skills">
+                                <code
+                                    class="mono text-xs text-green-400 block whitespace-nowrap overflow-x-auto pb-0.5">claude plugin install session-defaults-setup@project-setup-skills</code>
+                                <span class="text-xs text-slate-500 flex items-center gap-2 mt-1">Install session defaults plugin <span class="opacity-0 group-hover:opacity-100 transition-opacity text-green-400"><i class="bi bi-clipboard"></i> copy</span></span>
+                            </div>
                         </div>
                     </div>
 
@@ -527,6 +588,12 @@ print('Hook installed:', found)
                                 <code
                                     class="mono text-xs text-blue-400 block whitespace-nowrap overflow-x-auto pb-0.5">claude plugin update claude-md-setup@project-setup-skills</code>
                                 <span class="text-xs text-slate-500 flex items-center gap-2 mt-1">Update CLAUDE.md plugin <span class="opacity-0 group-hover:opacity-100 transition-opacity text-blue-400"><i class="bi bi-clipboard"></i> copy</span></span>
+                            </div>
+                            <div class="bg-bg border border-border rounded-lg px-3 py-2.5 cursor-pointer hover:border-borderb transition-colors relative group overflow-hidden"
+                                data-copytext="claude plugin update session-defaults-setup@project-setup-skills">
+                                <code
+                                    class="mono text-xs text-blue-400 block whitespace-nowrap overflow-x-auto pb-0.5">claude plugin update session-defaults-setup@project-setup-skills</code>
+                                <span class="text-xs text-slate-500 flex items-center gap-2 mt-1">Update session defaults plugin <span class="opacity-0 group-hover:opacity-100 transition-opacity text-blue-400"><i class="bi bi-clipboard"></i> copy</span></span>
                             </div>
                             <div class="bg-bg border border-border rounded-lg px-3 py-2.5 cursor-pointer hover:border-borderb transition-colors relative group overflow-hidden"
                                 data-copytext="claude plugin list">
@@ -567,6 +634,12 @@ print('Hook installed:', found)
                                     class="mono text-xs text-purple-400 block whitespace-nowrap overflow-x-auto pb-0.5">claude plugin uninstall claude-md-setup@project-setup-skills</code>
                                 <span class="text-xs text-slate-500 flex items-center gap-2 mt-1">Uninstall claude-md-setup plugin <span class="opacity-0 group-hover:opacity-100 transition-opacity text-purple-400"><i class="bi bi-clipboard"></i> copy</span></span>
                             </div>
+                            <div class="bg-bg border border-border rounded-lg px-3 py-2.5 cursor-pointer hover:border-borderb transition-colors relative group overflow-hidden"
+                                data-copytext="claude plugin uninstall session-defaults-setup@project-setup-skills">
+                                <code
+                                    class="mono text-xs text-purple-400 block whitespace-nowrap overflow-x-auto pb-0.5">claude plugin uninstall session-defaults-setup@project-setup-skills</code>
+                                <span class="text-xs text-slate-500 flex items-center gap-2 mt-1">Uninstall session-defaults-setup plugin <span class="opacity-0 group-hover:opacity-100 transition-opacity text-purple-400"><i class="bi bi-clipboard"></i> copy</span></span>
+                            </div>
                         </div>
                     </div>
 
@@ -591,7 +664,7 @@ print('Hook installed:', found)
                         <i class="bi bi-filetype-py text-yellow-400 text-2xl shrink-0"></i>
                         <div>
                             <div class="font-semibold text-sm text-slate-100">Python 3</div>
-                            <div class="text-xs text-slate-500 mt-0.5">For the caveman hook install script</div>
+                            <div class="text-xs text-slate-500 mt-0.5">For the install scripts</div>
                         </div>
                     </div>
                     <div class="flex items-center gap-4 px-6 py-5 flex-1 bg-card">

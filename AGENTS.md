@@ -45,6 +45,7 @@ Agent onboarding for the `project-setup-skills` repository.
 This repo contains Claude Code marketplace plugins and their skill assets:
 - `caveman-ultra-setup`: installs a global SessionStart hook in `~/.claude/settings.json`
 - `claude-md-setup`: creates or updates project-local `CLAUDE.md` from template sections
+- `session-defaults-setup`: sets `advisorModel` and per-model `autoCompactWindow` in `~/.claude/settings.json`
 
 For feature details and examples, use `README.md` as the source of truth.
 
@@ -57,6 +58,9 @@ For feature details and examples, use `README.md` as the source of truth.
 - Caveman installer script: `caveman-ultra-setup/skills/caveman-ultra-setup/scripts/install-caveman-hook.py`
 - Claude-md skill: `claude-md-setup/skills/claude-md-setup/SKILL.md`
 - Claude-md template: `claude-md-setup/skills/claude-md-setup/templates/CLAUDE.md`
+- Session-defaults plugin manifest: `session-defaults-setup/.claude-plugin/plugin.json`
+- Session-defaults skill: `session-defaults-setup/skills/session-defaults-setup/SKILL.md`
+- Session-defaults installer script: `session-defaults-setup/skills/session-defaults-setup/scripts/install-session-defaults.py`
 - Existing project instruction baseline: `CLAUDE.md`
 
 ## Working Conventions
@@ -74,6 +78,7 @@ From repo root:
 python -m json.tool .claude-plugin/marketplace.json > $null
 python -m json.tool caveman-ultra-setup/.claude-plugin/plugin.json > $null
 python -m json.tool claude-md-setup/.claude-plugin/plugin.json > $null
+python -m json.tool session-defaults-setup/.claude-plugin/plugin.json > $null
 python caveman-ultra-setup/skills/caveman-ultra-setup/scripts/install-caveman-hook.py
 ```
 
@@ -85,3 +90,4 @@ Link to existing docs instead of embedding long instructions:
 - `README.md`
 - `caveman-ultra-setup/skills/caveman-ultra-setup/SKILL.md`
 - `claude-md-setup/skills/claude-md-setup/SKILL.md`
+- `session-defaults-setup/skills/session-defaults-setup/SKILL.md`

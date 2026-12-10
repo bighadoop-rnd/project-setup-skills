@@ -29,6 +29,12 @@ Invoke `/claude-md-setup` or use a natural trigger phrase in any session.
 
 ---
 
+### session-defaults-setup
+
+Sets two global defaults in `~/.claude/settings.json`: the **fable advisor** (`/advisor fable`) and **autocompact auto** for each model (like `/autocompact auto`). Settings only, no hook.
+
+---
+
 ## Install
 
 ### 1. Add marketplace + install plugins
@@ -37,6 +43,7 @@ Invoke `/claude-md-setup` or use a natural trigger phrase in any session.
 claude plugin marketplace add bighadoop-rnd/project-setup-skills
 claude plugin install caveman-ultra-setup@project-setup-skills
 claude plugin install claude-md-setup@project-setup-skills
+claude plugin install session-defaults-setup@project-setup-skills
 ```
 
 ### 2. Restart Claude Code
@@ -56,6 +63,12 @@ Claude runs the install script → SessionStart hook written → caveman ultra a
 set up CLAUDE.md
 ```
 Claude writes `./CLAUDE.md`, `./AGENTS.md`, and `./.github/copilot-instructions.md` into the current project root.
+
+**session-defaults-setup:**
+```
+set up session defaults
+```
+Claude runs the install script → settings written → applied in every future session.
 
 ### 4. Verify caveman hook
 
@@ -78,6 +91,7 @@ print('Hook installed:', found)
 ```bash
 claude plugin update caveman-ultra-setup@project-setup-skills
 claude plugin update claude-md-setup@project-setup-skills
+claude plugin update session-defaults-setup@project-setup-skills
 ```
 
 ### Disable / Enable
@@ -92,6 +106,7 @@ claude plugin enable caveman-ultra-setup@project-setup-skills
 ```bash
 claude plugin uninstall caveman-ultra-setup@project-setup-skills
 claude plugin uninstall claude-md-setup@project-setup-skills
+claude plugin uninstall session-defaults-setup@project-setup-skills
 ```
 
 ### List
@@ -130,18 +145,26 @@ project-setup-skills/
 │           ├── SKILL.md
 │           └── scripts/
 │               └── install-caveman-hook.py
-└── claude-md-setup/
+├── claude-md-setup/
+│   ├── .claude-plugin/
+│   │   └── plugin.json
+│   └── skills/
+│       └── claude-md-setup/
+│           ├── SKILL.md
+│           └── templates/
+│               └── CLAUDE.md
+└── session-defaults-setup/
     ├── .claude-plugin/
     │   └── plugin.json
     └── skills/
-        └── claude-md-setup/
+        └── session-defaults-setup/
             ├── SKILL.md
-            └── templates/
-                └── CLAUDE.md
+            └── scripts/
+                └── install-session-defaults.py
 ```
 
 ## Requirements
 
 - Claude Code with plugin support
-- Python 3 (for caveman install script)
+- Python 3 (for the install scripts)
 - Git Bash or bash shell on Windows

@@ -13,6 +13,11 @@
       "name": "claude-md-setup",
       "description": "Creates or updates CLAUDE.md for any project with ruthless mentor mode, caveman ultra mode, and skill usage rules",
       "source": "./claude-md-setup"
+    },
+    {
+      "name": "session-defaults-setup",
+      "description": "Global autocompact auto and fable advisor defaults for every session",
+      "source": "./session-defaults-setup"
     }
   ]
 }
