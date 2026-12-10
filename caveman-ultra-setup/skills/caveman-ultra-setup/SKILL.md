@@ -20,7 +20,7 @@ Install a `SessionStart` hook into `~/.claude/settings.json` so caveman ultra mo
 ### Step 1: Run the install script
 
 ```bash
-python "$CLAUDE_PLUGIN_ROOT/skills/caveman-ultra-setup/scripts/install-caveman-hook.py"
+python "${CLAUDE_PLUGIN_ROOT}/skills/caveman-ultra-setup/scripts/install-caveman-hook.py"
 ```
 
 Script handles:

@@ -1,6 +1,6 @@
 {
   "name": "caveman-ultra-setup",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Installs a global SessionStart hook that activates caveman ultra mode in every Claude Code session",
   "author": {
     "name": "bighadoop-rnd"

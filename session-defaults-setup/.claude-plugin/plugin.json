@@ -1,0 +1,9 @@
+{
+  "name": "session-defaults-setup",
+  "version": "0.1.0",
+  "description": "Sets autocompact auto and the fable advisor as global defaults for every Claude Code session",
+  "author": {
+    "name": "bighadoop-rnd"
+  },
+  "keywords": ["autocompact", "advisor", "settings", "setup"]
+}
